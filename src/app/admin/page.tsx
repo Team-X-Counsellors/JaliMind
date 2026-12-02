@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ExternalLink, LogOut } from 'lucide-react';
 import api from '@/lib/api';
@@ -68,9 +69,7 @@ export default function AdminHome() {
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <Button asChild variant="cta">
-              <a href={`${API_URL}/admin/counselors/counselorapplication/`} target="_blank" rel="noopener noreferrer">
-                Review counsellor applications <ExternalLink size={16} className="ml-2" aria-hidden />
-              </a>
+              <Link href="/admin/applications">Review counsellor applications</Link>
             </Button>
             <Button asChild variant="soft">
               <a href={`${API_URL}/admin/`} target="_blank" rel="noopener noreferrer">

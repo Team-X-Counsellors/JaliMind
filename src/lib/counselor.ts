@@ -28,10 +28,10 @@ export interface QueueItem {
 }
 
 export const CRISIS_HOTLINES = [
-  { country: 'Kenya', name: 'Befrienders Kenya', phone: '+254 722 178 177' },
-  { country: 'Nigeria', name: 'SURPIN', phone: '+234 806 210 6493' },
-  { country: 'Ghana', name: 'Mental Health Authority', phone: '0800 111 222' },
-  { country: 'South Africa', name: 'SADAG', phone: '0800 456 789' },
+  { country: 'Kenya', name: 'Befrienders Kenya (Mon-Fri 9am-5pm)', phone: '+254 722 178 177' },
+  { country: 'Nigeria', name: 'SURPIN', phone: '0800 078 7746' },
+  { country: 'Ghana', name: 'Mental Health Authority', phone: '0800 678 678' },
+  { country: 'South Africa', name: 'SADAG Suicide Crisis Helpline', phone: '0800 567 567' },
 ];
 
 export const SESSION_LABEL: Record<string, string> = {

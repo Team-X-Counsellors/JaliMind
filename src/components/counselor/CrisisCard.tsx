@@ -20,7 +20,7 @@ export default function CrisisCard({ compact = false }: { compact?: boolean }) {
             <li key={h.country}>
               <a href={`tel:${h.phone.replace(/\s/g, '')}`} className="tap flex items-center gap-2 rounded-xl bg-card px-3 py-2 font-semibold">
                 <Phone size={15} className="shrink-0 text-hibiscus" />
-                <span className="min-w-0"><span className="block truncate">{h.country}: {h.name}</span><span className="font-normal text-muted-foreground">{h.phone}</span></span>
+                <span className="min-w-0"><span className="block">{h.country}: {h.name}</span><span className="font-normal text-muted-foreground">{h.phone}</span></span>
               </a>
             </li>
           ))}

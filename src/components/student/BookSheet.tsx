@@ -28,6 +28,7 @@ export default function BookSheet({ counselor, onClose }: { counselor: BookableC
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [done, setDone] = useState(false);
+  const [reload, setReload] = useState(0); // bumped to fetch the times again
 
   useEffect(() => {
     if (!counselor) return;
@@ -42,7 +43,7 @@ export default function BookSheet({ counselor, onClose }: { counselor: BookableC
       .then(({ data }) => { if (live) setTimes(data.times); })
       .catch(() => { if (live) setTimes([]); });
     return () => { live = false; };
-  }, [counselor, day]);
+  }, [counselor, day, reload]);
 
   const confirm = async () => {
     if (!counselor || !time) return;
@@ -56,6 +57,7 @@ export default function BookSheet({ counselor, onClose }: { counselor: BookableC
       const d = (e as { response?: { data?: Record<string, string[] | string> } })?.response?.data;
       const first = d ? Object.values(d).flat()[0] : null;
       setError(typeof first === 'string' ? first : 'We could not book that time. Pick another and try again.');
+      setReload((n) => n + 1); // someone else may have just taken it
     } finally { setBusy(false); }
   };
 

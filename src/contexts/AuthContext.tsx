@@ -27,6 +27,7 @@ interface AuthContextValue {
 /** Where each role lands after signing in. */
 export function homeFor(role?: string) {
   if (role === 'counselor') return '/counselor';
+  if (role === 'admin' || role === 'superadmin') return '/admin';
   return '/dashboard';
 }
 

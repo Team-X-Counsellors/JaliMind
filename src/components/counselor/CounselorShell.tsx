@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { CalendarClock, CalendarDays, Home, LogOut, MessageCircle, MoreHorizontal, UserCircle, Users } from 'lucide-react';
 import api from '@/lib/api';
-import { useAuth } from '@/contexts/AuthContext';
+import { homeFor, useAuth } from '@/contexts/AuthContext';
 import { usePolling } from '@/lib/counselor';
 import Sheet from './Sheet';
 
@@ -33,14 +33,22 @@ export default function CounselorShell({ children }: { children: React.ReactNode
   useEffect(() => {
     if (loading) return;
     if (!isAuthenticated) router.replace('/auth/login');
-    else if (user?.role !== 'counselor') router.replace('/dashboard');
+    else if (user?.role !== 'counselor') router.replace(homeFor(user?.role));
   }, [loading, isAuthenticated, user, router]);
 
   const { data, refresh } = usePolling(
-    async () => (await api.get('/api/counselors/dashboard/')).data.stats as { waiting_chats: number; urgent_chats: number },
+    async () => (await api.get('/api/counselors/dashboard/')).data as {
+      license_verified: boolean; stats: { waiting_chats: number; urgent_chats: number };
+    },
     allowed ? 10000 : null,
   );
-  const badge = useMemo(() => ({ waiting: data?.waiting_chats ?? 0, urgent: data?.urgent_chats ?? 0, refresh }), [data, refresh]);
+  // Unverified counsellors can't take chats, so don't badge chats they can't open.
+  const unverified = data?.license_verified === false;
+  const badge = useMemo(() => ({
+    waiting: unverified ? 0 : data?.stats.waiting_chats ?? 0,
+    urgent: unverified ? 0 : data?.stats.urgent_chats ?? 0,
+    refresh,
+  }), [data, unverified, refresh]);
 
   if (loading || !allowed) {
     return (
@@ -91,6 +99,12 @@ export default function CounselorShell({ children }: { children: React.ReactNode
             </header>
           )}
           <main className={immersive ? '' : 'mx-auto w-full max-w-5xl flex-1 px-4 pb-28 pt-5 lg:px-8 lg:pb-10 lg:pt-8'}>
+            {unverified && !immersive && (
+              <p role="status" className="mb-5 rounded-2xl border-2 border-marigold bg-marigold/15 px-4 py-3 text-sm">
+                <span className="font-semibold">Your licence is not verified yet.</span> Students cannot see or book you,
+                and you cannot take anonymous chats, until an admin verifies it.
+              </p>
+            )}
             {children}
           </main>
         </div>

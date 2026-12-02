@@ -22,7 +22,7 @@ export const teamData: TeamMember[] = [
     country: 'Kenya',
     color: '#4A6741',
     bio: 'Leads research analysis and ensures every insight shapes the platform.',
-    image: '/images/About/smily.jpg',
+    image: '/mwende.jpeg',
   },
   {
     name: 'Florida Korir',
@@ -30,7 +30,7 @@ export const teamData: TeamMember[] = [
     country: 'Kenya',
     color: '#C4A882',
     bio: 'Navigating compliance and communicating JaliMind\'s mission to the world.',
-    image: '/images/About/smily.jpg',
+    image: '/florida.jpeg',
   },
   {
     name: 'Winnie',
@@ -38,7 +38,7 @@ export const teamData: TeamMember[] = [
     country: 'Ghana',
     color: '#7A5A3C',
     bio: 'Designing beautiful, accessible interfaces that students actually want to use.',
-    image: '/images/About/smily.jpg',
+    image: '/winnie.jpeg',
   },
   {
     name: 'Paul',

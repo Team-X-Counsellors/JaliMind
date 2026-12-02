@@ -6,7 +6,7 @@ import {
   Bot, BookOpen, CalendarClock, ClipboardCheck, HeartHandshake, Home, LogOut, Menu,
   MessagesSquare, Network, PanelLeftClose, PanelLeftOpen, Sparkles, Users,
 } from 'lucide-react';
-import { useAuth } from '@/contexts/AuthContext';
+import { homeFor, useAuth } from '@/contexts/AuthContext';
 
 const MORE_GROUP = [
   '/dashboard/more', '/dashboard/circle', '/dashboard/memories', '/dashboard/referrals',
@@ -157,8 +157,8 @@ function Guard({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (loading) return;
     if (!isAuthenticated) router.replace('/auth/login');
-    else if (staff) router.replace('/counselor'); // counsellors/admins have their own workspace
-  }, [isAuthenticated, loading, staff, router]);
+    else if (staff) router.replace(homeFor(user?.role)); // counsellors and admins have their own pages
+  }, [isAuthenticated, loading, staff, user, router]);
 
   if (loading || !isAuthenticated || staff) {
     return (

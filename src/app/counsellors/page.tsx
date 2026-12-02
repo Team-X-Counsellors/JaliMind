@@ -16,6 +16,9 @@ export default function Counsellors() {
           <p className="mb-8 rounded-2xl bg-lilac px-5 py-3 text-muted-foreground">
             These are example profiles from our pilot. Sign in to see counsellors you can book today.
           </p>
+          <p className="mb-8 text-muted-foreground">
+            Are you a licensed counsellor? <Link href="/counsellors/join" className="font-semibold text-primary underline">Register to join JaliMind</Link>.
+          </p>
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {counsellorsData.map((c) => (
               <li key={c.name} className="overflow-hidden rounded-3xl bg-white shadow-soft">

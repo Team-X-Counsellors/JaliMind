@@ -9,6 +9,7 @@ const links = [
   { href: '/resources', label: 'Resources' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
+  { href: '/counsellors/join', label: 'Register as a counsellor' },
 ];
 
 export default function Footer() {

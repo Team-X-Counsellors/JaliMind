@@ -29,10 +29,10 @@ export default function CrisisCard({
             >
               <Phone size={16} className={alert ? 'text-hibiscus' : 'text-primary'} aria-hidden />
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-semibold">{r.country}</span>
-                <span className="block truncate text-xs text-muted-foreground">{r.name}</span>
+                <span className="block font-semibold">{r.country}: <span className="whitespace-nowrap">{r.phone}</span></span>
+                {/* Never truncate: the name can carry the line's opening hours. */}
+                <span className="block text-xs text-muted-foreground">{r.name}</span>
               </span>
-              <span className="whitespace-nowrap text-xs font-semibold">{r.phone}</span>
             </a>
           </li>
         ))}

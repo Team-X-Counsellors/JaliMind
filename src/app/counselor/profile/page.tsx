@@ -5,10 +5,11 @@ import api from '@/lib/api';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { errorText } from '@/lib/counselor';
+import { API_URL } from '@/lib/ws';
 
 interface Profile {
   bio: string; specialties: string[]; languages: string[]; years_experience: number;
-  is_available: boolean; accepts_anonymous: boolean; rating: string; total_sessions: number;
+  is_available: boolean; accepts_anonymous: boolean; rating: string; total_sessions: number; avatar: string | null;
 }
 
 const toList = (s: string) => s.split(',').map((x) => x.trim()).filter(Boolean);
@@ -26,6 +27,26 @@ export default function ProfilePage() {
       setP(data); setSpecialties((data.specialties ?? []).join(', ')); setLanguages((data.languages ?? []).join(', '));
     }).catch((e) => setMsg({ ok: false, text: errorText(e, 'Could not load your profile.') }));
   }, []);
+
+  const [uploading, setUploading] = useState(false);
+  const [photoError, setPhotoError] = useState('');
+
+  const changePhoto = async (file: File | null) => {
+    setPhotoError('');
+    if (file && file.size > 5 * 1024 * 1024) { setPhotoError('The photo must be 5 MB or smaller.'); return; }
+    setUploading(true);
+    try {
+      let avatar: string | null = null;
+      if (file) {
+        const body = new FormData();
+        body.append('photo', file);
+        avatar = (await api.post('/api/counselors/me/photo/', body, { headers: { 'Content-Type': 'multipart/form-data' } })).data.avatar;
+      } else {
+        await api.delete('/api/counselors/me/photo/');
+      }
+      setP((current) => current && { ...current, avatar });
+    } catch (err) { setPhotoError(errorText(err, 'Could not save the photo.')); } finally { setUploading(false); }
+  };
 
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -46,11 +67,29 @@ export default function ProfilePage() {
   return (
     <div className="mx-auto max-w-xl space-y-6">
       <div className="flex items-center gap-4">
-        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-night font-display text-2xl font-bold text-marigold">{(user?.first_name || user?.username || '?')[0].toUpperCase()}</span>
+        {p.avatar ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={`${API_URL}${p.avatar}`} alt="Your profile photo" className="h-16 w-16 shrink-0 rounded-full object-cover" />
+        ) : (
+          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-night font-display text-2xl font-bold text-marigold">{(user?.first_name || user?.username || '?')[0].toUpperCase()}</span>
+        )}
         <div>
           <h1 className="font-display text-2xl font-bold">{user?.first_name} {user?.last_name}</h1>
           <p className="text-sm text-muted-foreground">{user?.email} · {p.total_sessions} sessions · rated {Number(p.rating) ? p.rating : 'n/a'}</p>
         </div>
+      </div>
+
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="tap inline-flex cursor-pointer items-center rounded-full bg-secondary px-4 text-sm font-semibold text-secondary-foreground focus-within:ring-2 focus-within:ring-ring">
+            {uploading ? 'Saving…' : p.avatar ? 'Change photo' : 'Upload a photo'}
+            <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" disabled={uploading}
+              onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ''; if (file) changePhoto(file); }} />
+          </label>
+          {p.avatar && <Button type="button" variant="outline" disabled={uploading} onClick={() => changePhoto(null)}>Remove</Button>}
+        </div>
+        <p className="text-xs text-muted-foreground">Students see this when choosing a counsellor. JPG, PNG or WebP, up to 5 MB.</p>
+        {photoError && <p role="alert" className="text-sm text-destructive">{photoError}</p>}
       </div>
 
       <form onSubmit={save} className="space-y-4 rounded-2xl border border-border/70 bg-card p-4 shadow-soft sm:p-5">

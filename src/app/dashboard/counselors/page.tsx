@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Languages, Star } from 'lucide-react';
 import api from '@/lib/api';
 import { initials } from '@/lib/format';
+import { API_URL } from '@/lib/ws';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Empty, PageHeader, Spinner } from '@/components/student/ui';
@@ -45,9 +46,14 @@ export default function CounselorsPage() {
         {shown.map((c) => (
           <li key={c.id} className="rounded-2xl bg-card p-4 shadow-soft ring-1 ring-border">
             <div className="flex gap-4">
-              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-primary font-display text-lg font-bold text-primary-foreground">
-                {initials(c.user_name)}
-              </span>
+              {c.avatar ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={`${API_URL}${c.avatar}`} alt="" loading="lazy" className="h-14 w-14 shrink-0 rounded-2xl object-cover" />
+              ) : (
+                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-primary font-display text-lg font-bold text-primary-foreground">
+                  {initials(c.user_name)}
+                </span>
+              )}
               <div className="min-w-0 flex-1">
                 <h2 className="truncate font-display font-semibold">{c.user_name}</h2>
                 <p className="flex flex-wrap items-center gap-x-3 text-sm text-muted-foreground">

@@ -49,7 +49,7 @@ export default function GoogleSignInButton({ consent = false, oneTap = false }: 
     setBusy(true);
     setError('');
     try {
-      const { data } = await api.post('/api/auth/google/', { credential, consent_given: agreed });
+      const { data } = await api.post('/api/auth/google/', { credential, consent_given: agreed, age_confirmed: agreed });
       const user = startSession(data);
       router.replace(homeFor(user?.role ?? data.user?.role));
     } catch (err: any) {
@@ -91,12 +91,12 @@ export default function GoogleSignInButton({ consent = false, oneTap = false }: 
       <div ref={holder} className="flex min-h-[44px] w-full justify-center" aria-busy={busy} />
       {needConsent && (
         <div className="mt-3 rounded-2xl border border-border bg-secondary/60 p-4 text-sm">
-          <p className="mb-3">To create your account, please agree to how we protect your data.</p>
+          <p className="mb-3">To create your account, please confirm your age and agree to how we protect your data.</p>
           <button
             onClick={() => { const c = needConsent; setNeedConsent(null); exchange(c, true); }}
             className="tap w-full rounded-full bg-primary px-4 py-2 font-semibold text-primary-foreground"
           >
-            I agree. Create my account
+            I am 16 or older and I agree. Create my account
           </button>
           <a href="/privacy" className="mt-2 block text-center text-primary underline">Read the privacy policy</a>
         </div>

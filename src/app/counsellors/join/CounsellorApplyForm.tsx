@@ -28,7 +28,7 @@ function makeUsername(email: string) {
 const LABELS: Record<string, string> = {
   first_name: 'First name', last_name: 'Last name', email: 'Email', password: 'Password',
   licensing_body: 'Licensing body', license_number: 'Licence number', years_experience: 'Years of experience',
-  specialties: 'Areas you support', languages: 'Languages', bio: 'About you', consent_given: 'Privacy policy',
+  specialties: 'Areas you support', languages: 'Languages', bio: 'About you', consent_given: 'Privacy policy', age_confirmed: 'Age',
   document: 'Licence document',
 };
 
@@ -88,7 +88,7 @@ export default function CounsellorApplyForm() {
     if (!document) { setError('Please attach your licence document.'); return; }
     if (document.size > MAX_DOCUMENT_BYTES) { setError('The licence file must be 5 MB or smaller.'); return; }
     if (!user && form.password.length < 8) { setError('Use at least 8 characters for your password.'); return; }
-    if (!user && !consent) { setError('Please tick the box to agree to the privacy policy.'); return; }
+    if (!user && !consent) { setError('Please tick the box to confirm your age and agree to the privacy policy.'); return; }
 
     const details = {
       licensing_body: form.licensing_body.trim(),
@@ -106,6 +106,7 @@ export default function CounsellorApplyForm() {
       password: form.password,
       password_confirm: form.password,
       consent_given: true,
+      age_confirmed: true,
     };
     // A file has to travel as multipart; lists become repeated fields.
     const body = new FormData();
@@ -237,7 +238,7 @@ export default function CounsellorApplyForm() {
         {!user && (
           <label className="flex cursor-pointer items-start gap-3 text-sm text-muted-foreground">
             <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-[#8B4A3C]" />
-            <span>I agree to the <Link href="/privacy" className="font-semibold text-primary underline">privacy policy</Link>.</span>
+            <span>I am 16 or older and I agree to the <Link href="/privacy" className="font-semibold text-primary underline">privacy policy</Link>.</span>
           </label>
         )}
         {error && (

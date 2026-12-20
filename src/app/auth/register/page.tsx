@@ -32,7 +32,7 @@ export default function RegisterPage() {
     e.preventDefault();
     setError('');
     if (form.password.length < 8) { setError('Use at least 8 characters for your password.'); return; }
-    if (!consent) { setError('Please tick the box to agree to the privacy policy.'); return; }
+    if (!consent) { setError('Please tick the box to confirm your age and agree to the privacy policy.'); return; }
     setLoading(true);
     try {
       const { data } = await api.post('/api/auth/register/', {
@@ -42,6 +42,7 @@ export default function RegisterPage() {
         last_name: '',
         password_confirm: form.password,
         consent_given: true,
+        age_confirmed: true,
       });
       // The response already carries the user, so we go straight in. No second request, no bounce.
       const user = startSession(data);
@@ -91,7 +92,7 @@ export default function RegisterPage() {
         </div>
         <label className="flex cursor-pointer items-start gap-3 text-sm text-muted-foreground">
           <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-[#8B4A3C]" />
-          <span>I agree to the <Link href="/privacy" className="font-semibold text-primary underline">privacy policy</Link>. My chats stay private.</span>
+          <span>I am 16 or older and I agree to the <Link href="/privacy" className="font-semibold text-primary underline">privacy policy</Link>. My chats stay private.</span>
         </label>
         <Button type="submit" variant="cta" size="lg" className="w-full" disabled={loading}>
           {loading ? 'Creating your account…' : 'Create account'}

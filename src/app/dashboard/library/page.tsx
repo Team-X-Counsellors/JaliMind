@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
-import { BookOpen, FileText, Headphones, Image as ImageIcon, PlayCircle } from 'lucide-react';
+import { Book, BookOpen, FileText, Headphones, Image as ImageIcon, PlayCircle } from 'lucide-react';
 import api from '@/lib/api';
 import { Input } from '@/components/ui/input';
 import { Chip, Empty, PageHeader, Spinner } from '@/components/student/ui';
@@ -12,6 +12,7 @@ interface Resource {
 
 const TYPES: Record<string, { label: string; icon: typeof BookOpen }> = {
   article: { label: 'Articles', icon: BookOpen },
+  book: { label: 'Books', icon: Book },
   video: { label: 'Videos', icon: PlayCircle },
   audio: { label: 'Audio', icon: Headphones },
   workbook: { label: 'Workbooks', icon: FileText },
@@ -41,7 +42,7 @@ export default function LibraryPage() {
 
   return (
     <div>
-      <PageHeader title="Library" subtitle="Short reads, workbooks and audio. Pick what helps." />
+      <PageHeader title="Library" subtitle="Short reads, books and workbooks. Pick what helps." />
       <Input type="search" placeholder="Search" aria-label="Search the library" value={q} onChange={(e) => setQ(e.target.value)} className="mb-3" />
 
       <div className="-mx-4 mb-5 flex gap-2 overflow-x-auto px-4 pb-1 scrollbar-none" role="group" aria-label="Filter by type">

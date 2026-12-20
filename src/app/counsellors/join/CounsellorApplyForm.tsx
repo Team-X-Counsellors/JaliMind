@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { Eye, EyeOff } from 'lucide-react';
 import api from '@/lib/api';
 import { homeFor, useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
@@ -50,6 +51,7 @@ export default function CounsellorApplyForm() {
   const { user, loading: authLoading, startSession } = useAuth();
   const [form, setForm] = useState(EMPTY);
   const [consent, setConsent] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [sending, setSending] = useState(false);
   // undefined = not loaded yet, null = never applied
@@ -196,7 +198,17 @@ export default function CounsellorApplyForm() {
             {input('first_name', { autoComplete: 'given-name' })}
             {input('last_name', { autoComplete: 'family-name' })}
             {input('email', { type: 'email', inputMode: 'email', autoComplete: 'email' })}
-            {input('password', { type: 'password', autoComplete: 'new-password' }, 'At least 8 characters.')}
+            <div className="space-y-1.5">
+              <Label htmlFor="password">{LABELS.password}</Label>
+              <div className="relative">
+                <Input id="password" type={showPassword ? 'text' : 'password'} value={form.password} onChange={(e) => set('password', e.target.value)} required autoComplete="new-password" aria-describedby="password-hint" className="pr-12" />
+                <button type="button" onClick={() => setShowPassword((s) => !s)} aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="tap absolute right-1 top-1/2 flex -translate-y-1/2 items-center justify-center text-muted-foreground">
+                  {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                </button>
+              </div>
+              <p id="password-hint" className="text-xs text-muted-foreground">At least 8 characters.</p>
+            </div>
           </fieldset>
         )}
 

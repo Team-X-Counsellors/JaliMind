@@ -65,6 +65,9 @@ export default function ApplicationsPage() {
   async function decide(a: Application, action: 'approve' | 'reject') {
     const note = action === 'reject' ? window.prompt('Reason shown to the applicant (optional):') : '';
     if (note === null) return;
+    if (action === 'approve' && !window.confirm(
+      `Are you sure you want to approve ${a.applicant.name} (${a.applicant.email})? They get counsellor access and students can find them.`,
+    )) return;
     setBusy(a.id); setError('');
     try {
       await api.post(`/api/admin/counselor-applications/${a.id}/${action}/`, { note });
